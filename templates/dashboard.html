@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Dashboard Consumo</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<h2>Dashboard de Consumo</h2>
+<a href="/nuevo">Cargar nuevo consumo</a>
+
+<h3>Gráfico de consumo mensual</h3>
+<canvas id="grafico"></canvas>
+<script>
+const labels = {
+    {.LabelsJSON
+    }
+};
+const valores = {
+    {.ValoresJSON
+    }
+};
+const ctx = document.getElementById('grafico').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Consumo mensual (cantidades)',
+            data: valores,
+            backgroundColor: 'rgba(54, 162, 235, 0.5)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    }
+});
+</script>
+
+<h3>Tabla de consumos</h3>
+<table border="1">
+<tr>
+<th>Materia Prima</th>
+<th>Cantidad</th>
+<th>Precio</th>
+<th>Proveedor</th>
+<th>Fecha</th>
+</tr>
+{{range .Consumos}}
+<tr>
+<td>{{.MateriaPrima}}</td>
+<td>{{.Cantidad}}</td>
+<td>{{.Precio}}</td>
+<td>{{.Proveedor}}</td>
+<td>{{.Fecha.Format "2006-01-02"}}</td>
+</tr>
+{{end}}
+</table>
+</body>
+
+</html>
